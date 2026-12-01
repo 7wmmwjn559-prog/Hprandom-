@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ハロプロ ランダムプロフィールURL</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    select, button {
+      font-size: 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    select {
+      background: #0f172a;
+      color: var(--text);
+      flex: 1;
+      min-width: 180px;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      border: none;
+      flex: 1;
+      min-width: 140px;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .result-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .group-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .member-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: #1e293b;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .tip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    code {
+      background: #0f172a;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ハロプロ ランダムプロフィールURL</h1>
+    <p class="subtitle">全8グループ・88名の公式プロフィールからランダム抽出</p>
+
+    <div class="controls">
+      <select id="groupSelect">
+        <option value="ALL">全グループ（88名）</option>
+        <option value="モーニング娘。'26">モーニング娘。'26（11名）</option>
+        <option value="アンジュルム">アンジュルム（9名）</option>
+        <option value="Juice=Juice">Juice=Juice（11名）</option>
+        <option value="つばきファクトリー">つばきファクトリー（10名）</option>
+        <option value="BEYOOOOONDS">BEYOOOOONDS（11名）</option>
+        <option value="OCHA NORMA">OCHA NORMA（8名）</option>
+        <option value="ロージークロニクル">ロージークロニクル（9名）</option>
+        <option value="ハロプロ研修生">ハロプロ研修生（19名）</option>
+      </select>
+      <button class="btn-primary" id="drawBtn">ランダム抽選</button>
+    </div>
+
+    <div class="result-box">
+      <div class="group-badge" id="groupBadge">-</div>
+      <div class="member-name" id="memberName">抽選してください</div>
+      <div class="url-text" id="memberUrl">https://www.helloproject.com/</div>
+      <div class="action-row">
+        <a class="btn-secondary" id="openLink" href="https://www.helloproject.com/" target="_blank" rel="noopener noreferrer">公式ページを開く ↗</a>
+        <button class="btn-secondary" id="copyBtn">URLをコピー</button>
+      </div>
+    </div>
+
+    <p class="tip">
+      <strong>自動ジャンプURL機能：</strong>公開URLの末尾に <code>?go=1</code> を付けてアクセスすると、抽選画面を挟まずランダムなメンバーの公式ページへ直接リダイレクトします。（例：<code>https://your-site.pages.dev/?go=1</code>）
+    </p>
+  </div>
+
+  <script>
+    const MEMBERS = [
+      // モーニング娘。'26
+      { group: "モーニング娘。'26", name: "野中美希", url: "https://www.helloproject.com/morningmusume/miki_nonaka/" },
+      { group: "モーニング娘。'26", name: "小田さくら", url: "https://www.helloproject.com/morningmusume/sakura_oda/" },
+      { group: "モーニング娘。'26", name: "岡村ほまれ", url: "https://www.helloproject.com/morningmusume/homare_okamura/" },
+      { group: "モーニング娘。'26", name: "山﨑愛生", url: "https://www.helloproject.com/morningmusume/mei_yamazaki/" },
+      { group: "モーニング娘。'26", name: "櫻井梨央", url: "https://www.helloproject.com/morningmusume/rio_sakurai/" },
+      { group: "モーニング娘。'26", name: "井上春華", url: "https://www.helloproject.com/morningmusume/haruka_inoue/" },
+      { group: "モーニング娘。'26", name: "弓桁朱琴", url: "https://www.helloproject.com/morningmusume/ako_yumigeta/" },
+      { group: "モーニング娘。'26", name: "杉原明紗", url: "https://www.helloproject.com/morningmusume/meisa_sugihara/" },
+      { group: "モーニング娘。'26", name: "安田美結", url: "https://www.helloproject.com/morningmusume/miyu_yasuda/" },
+      { group: "モーニング娘。'26", name: "鈴木もあ", url: "https://www.helloproject.com/morningmusume/moa_suzuki/" },
+      { group: "モーニング娘。'26", name: "石川華望", url: "https://www.helloproject.com/morningmusume/hanano_ishikawa/" },
+
+      // アンジュルム
+      { group: "アンジュルム", name: "伊勢鈴蘭", url: "https://www.helloproject.com/angerme/layla_ise/" },
+      { group: "アンジュルム", name: "為永幸音", url: "https://www.helloproject.com/angerme/shion_tamenaga/" },
+      { group: "アンジュルム", name: "橋迫鈴", url: "https://www.helloproject.com/angerme/rin_hashisako/" },
+      { group: "アンジュルム", name: "川名凜", url: "https://www.helloproject.com/angerme/rin_kawana/" },
+      { group: "アンジュルム", name: "松本わかな", url: "https://www.helloproject.com/angerme/wakana_matsumoto/" },
+      { group: "アンジュルム", name: "平山遊季", url: "https://www.helloproject.com/angerme/yuki_hirayama/" },
+      { group: "アンジュルム", name: "下井谷幸穂", url: "https://www.helloproject.com/angerme/yukiho_shimoitani/" },
+      { group: "アンジュルム", name: "後藤花", url: "https://www.helloproject.com/angerme/hana_goto/" },
+      { group: "アンジュルム", name: "長野桃羽", url: "https://www.helloproject.com/angerme/momoha_nagano/" },
+
+      // Juice=Juice
+      { group: "Juice=Juice", name: "段原瑠々", url: "https://www.helloproject.com/juicejuice/ruru_dambara/" },
+      { group: "Juice=Juice", name: "井上玲音", url: "https://www.helloproject.com/juicejuice/rei_inoue/" },
+      { group: "Juice=Juice", name: "工藤由愛", url: "https://www.helloproject.com/juicejuice/yume_kudo/" },
+      { group: "Juice=Juice", name: "松永里愛", url: "https://www.helloproject.com/juicejuice/riai_matsunaga/" },
+      { group: "Juice=Juice", name: "有澤一華", url: "https://www.helloproject.com/juicejuice/ichika_arisawa/" },
+      { group: "Juice=Juice", name: "入江里咲", url: "https://www.helloproject.com/juicejuice/risa_irie/" },
+      { group: "Juice=Juice", name: "江端妃咲", url: "https://www.helloproject.com/juicejuice/kisaki_ebata/" },
+      { group: "Juice=Juice", name: "石山咲良", url: "https://www.helloproject.com/juicejuice/sakura_ishiyama/" },
+      { group: "Juice=Juice", name: "遠藤彩加里", url: "https://www.helloproject.com/juicejuice/akari_endo/" },
+      { group: "Juice=Juice", name: "川嶋美楓", url: "https://www.helloproject.com/juicejuice/mifu_kawashima/" },
+      { group: "Juice=Juice", name: "林仁愛", url: "https://www.helloproject.com/juicejuice/niina_hayashi/" },
+
+      // つばきファクトリー
+      { group: "つばきファクトリー", name: "谷本安美", url: "https://www.helloproject.com/tsubakifactory/ami_tanimoto/" },
+      { group: "つばきファクトリー", name: "小野瑞歩", url: "https://www.helloproject.com/tsubakifactory/mizuho_ono/" },
+      { group: "つばきファクトリー", name: "小野田紗栞", url: "https://www.helloproject.com/tsubakifactory/saori_onoda/" },
+      { group: "つばきファクトリー", name: "河西結心", url: "https://www.helloproject.com/tsubakifactory/yuumi_kasai/" },
+      { group: "つばきファクトリー", name: "福田真琳", url: "https://www.helloproject.com/tsubakifactory/marine_fukuda/" },
+      { group: "つばきファクトリー", name: "豫風瑠乃", url: "https://www.helloproject.com/tsubakifactory/runo_yofu/" },
+      { group: "つばきファクトリー", name: "石井泉羽", url: "https://www.helloproject.com/tsubakifactory/mihane_ishii/" },
+      { group: "つばきファクトリー", name: "村田結生", url: "https://www.helloproject.com/tsubakifactory/yuu_murata/" },
+      { group: "つばきファクトリー", name: "土居楓奏", url: "https://www.helloproject.com/tsubakifactory/fuka_doi/" },
+      { group: "つばきファクトリー", name: "西村乙輝", url: "https://www.helloproject.com/tsubakifactory/itsuki_nishimura/" },
+
+      // BEYOOOOONDS
+      { group: "BEYOOOOONDS", name: "西田汐里", url: "https://www.helloproject.com/beyooooonds/shiori_nishida/" },
+      { group: "BEYOOOOONDS", name: "江口紗耶", url: "https://www.helloproject.com/beyooooonds/saya_eguchi/" },
+      { group: "BEYOOOOONDS", name: "前田こころ", url: "https://www.helloproject.com/beyooooonds/kokoro_maeda/" },
+      { group: "BEYOOOOONDS", name: "岡村美波", url: "https://www.helloproject.com/beyooooonds/minami_okamura/" },
+      { group: "BEYOOOOONDS", name: "清野桃々姫", url: "https://www.helloproject.com/beyooooonds/momohime_kiyono/" },
+      { group: "BEYOOOOONDS", name: "平井美葉", url: "https://www.helloproject.com/beyooooonds/miyo_hirai/" },
+      { group: "BEYOOOOONDS", name: "小林萌花", url: "https://www.helloproject.com/beyooooonds/honoka_kobayashi/" },
+      { group: "BEYOOOOONDS", name: "里吉うたの", url: "https://www.helloproject.com/beyooooonds/utano_satoyoshi/" },
+      { group: "BEYOOOOONDS", name: "小島はな", url: "https://www.helloproject.com/beyooooonds/hana_kojima/" },
+      { group: "BEYOOOOONDS", name: "大坪茉乃", url: "https://www.helloproject.com/beyooooonds/mano_otsubo/" },
+      { group: "BEYOOOOONDS", name: "杉山結菜", url: "https://www.helloproject.com/beyooooonds/yuna_sugiyama/" },
+
+      // OCHA NORMA
+      { group: "OCHA NORMA", name: "斉藤円香", url: "https://www.helloproject.com/ochanorma/madoka_saito/" },
+      { group: "OCHA NORMA", name: "広本瑠璃", url: "https://www.helloproject.com/ochanorma/ruli_hiromoto/" },
+      { group: "OCHA NORMA", name: "米村姫良々", url: "https://www.helloproject.com/ochanorma/kirara_yonemura/" },
+      { group: "OCHA NORMA", name: "窪田七海", url: "https://www.helloproject.com/ochanorma/nanami_kubota/" },
+      { group: "OCHA NORMA", name: "中山夏月姫", url: "https://www.helloproject.com/ochanorma/natsume_nakayama/" },
+      { group: "OCHA NORMA", name: "西﨑美空", url: "https://www.helloproject.com/ochanorma/miku_nishizaki/" },
+      { group: "OCHA NORMA", name: "北原もも", url: "https://www.helloproject.com/ochanorma/momo_kitahara/" },
+      { group: "OCHA NORMA", name: "筒井澪心", url: "https://www.helloproject.com/ochanorma/roko_tsutsui/" },
+
+      // ロージークロニクル
+      { group: "ロージークロニクル", name: "橋田歩果", url: "https://www.helloproject.com/rosychronicle/honoka_hashida/" },
+      { group: "ロージークロニクル", name: "吉田姫杷", url: "https://www.helloproject.com/rosychronicle/hinoha_yoshida/" },
+      { group: "ロージークロニクル", name: "小野田華凜", url: "https://www.helloproject.com/rosychronicle/karin_onoda/" },
+      { group: "ロージークロニクル", name: "村越彩菜", url: "https://www.helloproject.com/rosychronicle/ayana_murakoshi/" },
+      { group: "ロージークロニクル", name: "植村葉純", url: "https://www.helloproject.com/rosychronicle/hasumi_uemura/" },
+      { group: "ロージークロニクル", name: "松原ユリヤ", url: "https://www.helloproject.com/rosychronicle/yulia_matsubara/" },
+      { group: "ロージークロニクル", name: "島川波菜", url: "https://www.helloproject.com/rosychronicle/hana_shimakawa/" },
+      { group: "ロージークロニクル", name: "上村麗菜", url: "https://www.helloproject.com/rosychronicle/rena_kamimura/" },
+      { group: "ロージークロニクル", name: "相馬優芽", url: "https://www.helloproject.com/rosychronicle/yume_soma/" },
+
+      // ハロプロ研修生
+      { group: "ハロプロ研修生", name: "吉田光里", url: "https://www.helloproject.com/helloprokenshusei/hikari_yoshida/" },
+      { group: "ハロプロ研修生", name: "服部琉愛", url: "https://www.helloproject.com/helloprokenshusei/rua_hattori/" },
+      { group: "ハロプロ研修生", name: "坂本葵花", url: "https://www.helloproject.com/helloprokenshusei/aoi_sakamoto/" },
+      { group: "ハロプロ研修生", name: "青木優奈", url: "https://www.helloproject.com/helloprokenshusei/yuna_aoki/" },
+      { group: "ハロプロ研修生", name: "根本花凛", url: "https://www.helloproject.com/helloprokenshusei/karin_nemoto/" },
+      { group: "ハロプロ研修生", name: "宮﨑理帆", url: "https://www.helloproject.com/helloprokenshusei/riho_miyazaki/" },
+      { group: "ハロプロ研修生", name: "大野愛莉", url: "https://www.helloproject.com/helloprokenshusei/airi_ono/" },
+      { group: "ハロプロ研修生", name: "樋口愛海", url: "https://www.helloproject.com/helloprokenshusei/aika_higuchi/" },
+      { group: "ハロプロ研修生", name: "染谷彩良", url: "https://www.helloproject.com/helloprokenshusei/sara_someya/" },
+      { group: "ハロプロ研修生", name: "鈴木琴美", url: "https://www.helloproject.com/helloprokenshusei/kotomi_suzuki/" },
+      { group: "ハロプロ研修生", name: "斎藤ゆり夏", url: "https://www.helloproject.com/helloprokenshusei/yurika_saito/" },
+      { group: "ハロプロ研修生", name: "山本はな", url: "https://www.helloproject.com/helloprokenshusei/hana_yamamoto/" },
+      { group: "ハロプロ研修生", name: "岸田桃果", url: "https://www.helloproject.com/helloprokenshusei/momoka_kishida/" },
+      { group: "ハロプロ研修生", name: "田村梛々", url: "https://www.helloproject.com/helloprokenshusei/nana_tamura/" },
+      { group: "ハロプロ研修生", name: "長井莉依那", url: "https://www.helloproject.com/helloprokenshusei/riina_nagai/" },
+      { group: "ハロプロ研修生", name: "坂田しおり", url: "https://www.helloproject.com/helloprokenshusei/shiori_sakata/" },
+      { group: "ハロプロ研修生", name: "佐藤絢音", url: "https://www.helloproject.com/helloprokenshusei/ayane_sato/" },
+      { group: "ハロプロ研修生", name: "苅部咲良", url: "https://www.helloproject.com/helloprokenshusei/sara_karibe/" },
+      { group: "ハロプロ研修生", name: "佐伯詩春", url: "https://www.helloproject.com/helloprokenshusei/shiharu_saeki/" }
+    ];
+
+    function pickRandom(groupFilter = "ALL") {
+      const pool = groupFilter === "ALL"
+        ? MEMBERS
+        : MEMBERS.filter(m => m.group === groupFilter);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // ?go=1 でアクセスされた場合は即座にランダムリダイレクト
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("go") === "1") {
+      const target = pickRandom(params.get("group") || "ALL");
+      window.location.replace(target.url);
+    }
+
+    const groupSelect = document.getElementById("groupSelect");
+    const drawBtn = document.getElementById("drawBtn");
+    const groupBadge = document.getElementById("groupBadge");
+    const memberName = document.getElementById("memberName");
+    const memberUrl = document.getElementById("memberUrl");
+    const openLink = document.getElementById("openLink");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function render() {
+      const selected = pickRandom(groupSelect.value);
+      groupBadge.textContent = selected.group;
+      memberName.textContent = selected.name;
+      memberUrl.textContent = selected.url;
+      openLink.href = selected.url;
+    }
+
+    drawBtn.addEventListener("click", render);
+    groupSelect.addEventListener("change", render);
+
+    copyBtn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(memberUrl.textContent);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = "コピー完了";
+      setTimeout(() => (copyBtn.textContent = original), 1200);
+    });
+
+    // 初回表示時に1回抽選
+    render();
+  </script>
+</body>
+</html>

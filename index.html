@@ -136,7 +136,7 @@
   <div class="container">
     <div class="card">
       <h1>🎲 ハロプロ ランダムプロフィールジャンプ</h1>
-      <p class="sub">アクセスすると抽選されたメンバーのプロフィールへ自動で飛びます（「自動ジャンプ停止」で手元でも確認・再抽選できます）。</p>
+      <p class="sub">アクセスすると抽選されたメンバーの公式プロフィールページへ自動で飛びます（「自動ジャンプ停止」で手元でも確認・再抽選できます）。</p>
 
       <div class="picked-box" id="pickedBox">
         <div class="grp-tag" id="pickedGroup">---</div>
@@ -162,80 +162,91 @@
 
   <script>
     (function () {
-      const BASE_PROFILE_URL = "https://www.helloproject.com/";
-
       const MEMBERS = [
-        { group: "モーニング娘。'26", name: "野中美希", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "小田さくら", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "岡村ほまれ", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "山﨑愛生", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "櫻井梨央", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "井上春華", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "弓桁朱琴", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "杉原明紗", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "安田美結", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "鈴木もあ", url: BASE_PROFILE_URL },
-        { group: "モーニング娘。'26", name: "石川華望", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "伊勢鈴蘭", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "為永幸音", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "橋迫鈴", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "川名凜", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "松本わかな", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "平山遊季", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "下井谷幸穂", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "後藤花", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "長野桃羽", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "坂本葵花", url: BASE_PROFILE_URL },
-        { group: "アンジュルム", name: "吉田光里", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "段原瑠々", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "井上玲音", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "工藤由愛", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "松永里愛", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "有澤一華", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "入江里咲", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "江端妃咲", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "石山咲良", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "遠藤彩加里", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "川嶋美楓", url: BASE_PROFILE_URL },
-        { group: "Juice=Juice", name: "林仁愛", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "谷本安美", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "小野瑞歩", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "小野田紗栞", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "河西結心", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "福田真琳", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "豫風瑠乃", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "石井泉羽", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "村田結生", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "土居楓奏", url: BASE_PROFILE_URL },
-        { group: "つばきファクトリー", name: "西村乙輝", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "西田汐里", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "江口紗耶", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "前田こころ", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "岡村美波", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "清野桃々姫", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "平井美葉", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "小林萌花", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "里吉うたの", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "小島はな", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "大坪茉乃", url: BASE_PROFILE_URL },
-        { group: "BEYOOOOONDS", name: "杉山結菜", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "斉藤円香", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "広本瑠璃", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "米村姫良々", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "窪田七海", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "中山夏月姫", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "西﨑美空", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "北原もも", url: BASE_PROFILE_URL },
-        { group: "OCHA NORMA", name: "筒井澪心", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "橋田歩果", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "吉田姫杷", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "小野田華凜", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "村越彩菜", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "植村葉純", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "松原ユリヤ", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "島川波菜", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "上村麗菜", url: BASE_PROFILE_URL },
-        { group: "ロージークロニクル", name: "相馬優芽", url: BASE_PROFILE_URL }
+        // モーニング娘。'26
+        { group: "モーニング娘。'26", name: "野中美希", url: "https://www.helloproject.com/morningmusume/profile/miki_nonaka/" },
+        { group: "モーニング娘。'26", name: "小田さくら", url: "https://www.helloproject.com/morningmusume/profile/sakura_oda/" },
+        { group: "モーニング娘。'26", name: "岡村ほまれ", url: "https://www.helloproject.com/morningmusume/profile/homare_okamura/" },
+        { group: "モーニング娘。'26", name: "山﨑愛生", url: "https://www.helloproject.com/morningmusume/profile/mei_yamazaki/" },
+        { group: "モーニング娘。'26", name: "櫻井梨央", url: "https://www.helloproject.com/morningmusume/profile/rio_sakurai/" },
+        { group: "モーニング娘。'26", name: "井上春華", url: "https://www.helloproject.com/morningmusume/profile/haruka_inoue/" },
+        { group: "モーニング娘。'26", name: "弓桁朱琴", url: "https://www.helloproject.com/morningmusume/profile/ako_yumigeta/" },
+        { group: "モーニング娘。'26", name: "杉原明紗", url: "https://www.helloproject.com/morningmusume/profile/meisa_sugihara/" },
+        { group: "モーニング娘。'26", name: "安田美結", url: "https://www.helloproject.com/morningmusume/profile/miyu_yasuda/" },
+        { group: "モーニング娘。'26", name: "鈴木もあ", url: "https://www.helloproject.com/morningmusume/profile/moa_suzuki/" },
+        { group: "モーニング娘。'26", name: "石川華望", url: "https://www.helloproject.com/morningmusume/profile/kanon_ishikawa/" },
+
+        // アンジュルム
+        { group: "アンジュルム", name: "伊勢鈴蘭", url: "https://www.helloproject.com/angerme/profile/layla_ise/" },
+        { group: "アンジュルム", name: "為永幸音", url: "https://www.helloproject.com/angerme/profile/shion_tamenaga/" },
+        { group: "アンジュルム", name: "橋迫鈴", url: "https://www.helloproject.com/angerme/profile/rin_hashisako/" },
+        { group: "アンジュルム", name: "川名凜", url: "https://www.helloproject.com/angerme/profile/rin_kawana/" },
+        { group: "アンジュルム", name: "松本わかな", url: "https://www.helloproject.com/angerme/profile/wakana_matsumoto/" },
+        { group: "アンジュルム", name: "平山遊季", url: "https://www.helloproject.com/angerme/profile/yuki_hirayama/" },
+        { group: "アンジュルム", name: "下井谷幸穂", url: "https://www.helloproject.com/angerme/profile/yukiho_shimoitani/" },
+        { group: "アンジュルム", name: "後藤花", url: "https://www.helloproject.com/angerme/profile/hana_goto/" },
+        { group: "アンジュルム", name: "長野桃羽", url: "https://www.helloproject.com/angerme/profile/momoha_nagano/" },
+        { group: "アンジュルム", name: "坂本葵花", url: "https://www.helloproject.com/angerme/profile/aoika_sakamoto/" },
+        { group: "アンジュルム", name: "吉田光里", url: "https://www.helloproject.com/angerme/profile/hikari_yoshida/" },
+
+        // Juice=Juice
+        { group: "Juice=Juice", name: "段原瑠々", url: "https://www.helloproject.com/juicejuice/profile/ruru_dambara/" },
+        { group: "Juice=Juice", name: "井上玲音", url: "https://www.helloproject.com/juicejuice/profile/rei_inoue/" },
+        { group: "Juice=Juice", name: "工藤由愛", url: "https://www.helloproject.com/juicejuice/profile/yume_kudo/" },
+        { group: "Juice=Juice", name: "松永里愛", url: "https://www.helloproject.com/juicejuice/profile/riai_matsunaga/" },
+        { group: "Juice=Juice", name: "有澤一華", url: "https://www.helloproject.com/juicejuice/profile/ichika_arisawa/" },
+        { group: "Juice=Juice", name: "入江里咲", url: "https://www.helloproject.com/juicejuice/profile/risa_irie/" },
+        { group: "Juice=Juice", name: "江端妃咲", url: "https://www.helloproject.com/juicejuice/profile/kisaki_ebata/" },
+        { group: "Juice=Juice", name: "石山咲良", url: "https://www.helloproject.com/juicejuice/profile/sakura_ishiyama/" },
+        { group: "Juice=Juice", name: "遠藤彩加里", url: "https://www.helloproject.com/juicejuice/profile/akari_endo/" },
+        { group: "Juice=Juice", name: "川嶋美楓", url: "https://www.helloproject.com/juicejuice/profile/mifuu_kawashima/" },
+        { group: "Juice=Juice", name: "林仁愛", url: "https://www.helloproject.com/juicejuice/profile/niina_hayashi/" },
+
+        // つばきファクトリー
+        { group: "つばきファクトリー", name: "谷本安美", url: "https://www.helloproject.com/tsubakifactory/profile/ami_tanimoto/" },
+        { group: "つばきファクトリー", name: "小野瑞歩", url: "https://www.helloproject.com/tsubakifactory/profile/mizuho_ono/" },
+        { group: "つばきファクトリー", name: "小野田紗栞", url: "https://www.helloproject.com/tsubakifactory/profile/saori_onoda/" },
+        { group: "つばきファクトリー", name: "河西結心", url: "https://www.helloproject.com/tsubakifactory/profile/yuumi_kasai/" },
+        { group: "つばきファクトリー", name: "福田真琳", url: "https://www.helloproject.com/tsubakifactory/profile/marine_fukuda/" },
+        { group: "つばきファクトリー", name: "豫風瑠乃", url: "https://www.helloproject.com/tsubakifactory/profile/runo_yofu/" },
+        { group: "つばきファクトリー", name: "石井泉羽", url: "https://www.helloproject.com/tsubakifactory/profile/mihane_ishii/" },
+        { group: "つばきファクトリー", name: "村田結生", url: "https://www.helloproject.com/tsubakifactory/profile/yuu_murata/" },
+        { group: "つばきファクトリー", name: "土居楓奏", url: "https://www.helloproject.com/tsubakifactory/profile/fuka_doi/" },
+        { group: "つばきファクトリー", name: "西村乙輝", url: "https://www.helloproject.com/tsubakifactory/profile/itsuki_nishimura/" },
+
+        // BEYOOOOONDS
+        { group: "BEYOOOOONDS", name: "西田汐里", url: "https://www.helloproject.com/beyooooonds/profile/shiori_nishida/" },
+        { group: "BEYOOOOONDS", name: "江口紗耶", url: "https://www.helloproject.com/beyooooonds/profile/saya_eguchi/" },
+        { group: "BEYOOOOONDS", name: "前田こころ", url: "https://www.helloproject.com/beyooooonds/profile/kokoro_maeda/" },
+        { group: "BEYOOOOONDS", name: "岡村美波", url: "https://www.helloproject.com/beyooooonds/profile/minami_okamura/" },
+        { group: "BEYOOOOONDS", name: "清野桃々姫", url: "https://www.helloproject.com/beyooooonds/profile/momohime_kiyono/" },
+        { group: "BEYOOOOONDS", name: "平井美葉", url: "https://www.helloproject.com/beyooooonds/profile/miyo_hirai/" },
+        { group: "BEYOOOOONDS", name: "小林萌花", url: "https://www.helloproject.com/beyooooonds/profile/honoka_kobayashi/" },
+        { group: "BEYOOOOONDS", name: "里吉うたの", url: "https://www.helloproject.com/beyooooonds/profile/utano_satoyoshi/" },
+        { group: "BEYOOOOONDS", name: "小島はな", url: "https://www.helloproject.com/beyooooonds/profile/hana_kojima/" },
+        { group: "BEYOOOOONDS", name: "大坪茉乃", url: "https://www.helloproject.com/beyooooonds/profile/mano_otsubo/" },
+        { group: "BEYOOOOONDS", name: "杉山結菜", url: "https://www.helloproject.com/beyooooonds/profile/yuina_sugiyama/" },
+
+        // OCHA NORMA
+        { group: "OCHA NORMA", name: "斉藤円香", url: "https://www.helloproject.com/ochanorma/profile/madoka_saito/" },
+        { group: "OCHA NORMA", name: "広本瑠璃", url: "https://www.helloproject.com/ochanorma/profile/ruli_hiromoto/" },
+        { group: "OCHA NORMA", name: "米村姫良々", url: "https://www.helloproject.com/ochanorma/profile/kirara_yonemura/" },
+        { group: "OCHA NORMA", name: "窪田七海", url: "https://www.helloproject.com/ochanorma/profile/nanami_kubota/" },
+        { group: "OCHA NORMA", name: "中山夏月姫", url: "https://www.helloproject.com/ochanorma/profile/natsume_nakayama/" },
+        { group: "OCHA NORMA", name: "西﨑美空", url: "https://www.helloproject.com/ochanorma/profile/miku_nishizaki/" },
+        { group: "OCHA NORMA", name: "北原もも", url: "https://www.helloproject.com/ochanorma/profile/momo_kitahara/" },
+        { group: "OCHA NORMA", name: "筒井澪心", url: "https://www.helloproject.com/ochanorma/profile/roko_tsutsui/" },
+
+        // ロージークロニクル
+        { group: "ロージークロニクル", name: "橋田歩果", url: "https://www.helloproject.com/rosychronicle/profile/honoka_hashida/" },
+        { group: "ロージークロニクル", name: "吉田姫杷", url: "https://www.helloproject.com/rosychronicle/profile/hinoha_yoshida/" },
+        { group: "ロージークロニクル", name: "小野田華凜", url: "https://www.helloproject.com/rosychronicle/profile/karin_onoda/" },
+        { group: "ロージークロニクル", name: "村越彩菜", url: "https://www.helloproject.com/rosychronicle/profile/ayana_murakoshi/" },
+        { group: "ロージークロニクル", name: "植村葉純", url: "https://www.helloproject.com/rosychronicle/profile/hasumi_uemura/" },
+        { group: "ロージークロニクル", name: "松原ユリヤ", url: "https://www.helloproject.com/rosychronicle/profile/yuriya_matsubara/" },
+        { group: "ロージークロニクル", name: "島川波菜", url: "https://www.helloproject.com/rosychronicle/profile/hana_shimakawa/" },
+        { group: "ロージークロニクル", name: "上村麗菜", url: "https://www.helloproject.com/rosychronicle/profile/rena_kamimura/" },
+        { group: "ロージークロニクル", name: "相馬優芽", url: "https://www.helloproject.com/rosychronicle/profile/yume_soma/" }
       ];
 
       const STORAGE_KEY = "hp_random_oshi_v1";
